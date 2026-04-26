@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restolake Restaurant | Oroklini, Larnaca, Cyprus</title>
+    <meta name="description" content="Family-friendly lakeside restaurant with flamingo views, kids playground, fresh food €10–15.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Variables */
+        :root {
+            --green: #2C4A35;
+            --terracotta: #C4714A;
+            --cream: #F5ECD7;
+            --text: #2B2B2B;
+            --white: #FFFFFF;
+            --overlay: rgba(44, 74, 53, 0.6);
+        }
+
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background-color: var(--cream);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6, .logo {
+            font-family: 'Playfair Display', serif;
+            color: var(--green);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        section {
+            padding: 5rem 1.5rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Buttons */
+        .btn {
+            position: relative;
+            z-index: 50;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.875rem 1.5rem;
+            border-radius: 4px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+            min-height: 44px; /* Mobile tap target >= 44px */
+        }
+
+        .btn-primary {
+            background-color: var(--terracotta);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: #a65d3a;
+        }
+
+        .btn-outline {
+            border-color: var(--white);
+            color: var(--white);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--white);
+            color: var(--green);
+        }
+
+        /* Navbar */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            background: rgba(245, 236, 215, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            padding: 0.75rem 1.5rem;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+            z-index: 1001;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        header.scrolled .logo {
+            color: var(--green);
+        }
+
+        .nav-links {
+            display: none;
+        }
+
+        .hamburger {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 2rem;
+            cursor: pointer;
+            z-index: 1001;
+            transition: color 0.3s ease;
+            width: 44px;
+            height: 44px; /* Mobile tap target >= 44px */
+        }
+        
+        header.scrolled .hamburger {
+            color: var(--green);
+        }
+
+        /* Mobile Menu Overlay */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            min-height: 100vh;
+            height: 100dvh;
+            background-color: var(--green);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transform: translateY(-100%);
+            transition: transform 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+            z-index: 1000;
+        }
+
+        .mobile-menu.open {
+            transform: translateY(0);
+        }
+
+        .mobile-menu a {
+            color: var(--white);
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin: 0.75rem 0;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            padding: 0.5rem; /* Better tap target */
+        }
+
+        .mobile-menu.open a {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .mobile-menu .btn {
+            position: relative;
+            z-index: 50;
+            margin-top: 2rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 1.1rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            height: 100dvh;
+            background-image: linear-gradient(var(--overlay), var(--overlay)), url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 1.5rem;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin-top: 2rem;
+        }
+
+        .location-tag {
+            display: inline-block;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+            font-size: 0.85rem;
+        }
+
+        .hero h1 {
+            color: var(--white);
+            font-size: 2.5rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .hero-btns {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            padding: 10px; /* Tap target */
+        }
+
+        .scroll-indicator svg {
+            width: 32px;
+            height: 32px;
+            fill: var(--white);
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+            40% { transform: translateY(-20px) translateX(-50%); }
+            60% { transform: translateY(-10px) translateX(-50%); }
+        }
+
+        /* Section Titles */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        /* About Section */
+        .about {
+            background-color: var(--cream);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+
+        .about-img {
+            border-radius: 8px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            object-fit: cover;
+            width: 100%;
+        }
+
+        .about-content h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .features {
+            list-style: none;
+        }
+
+        .features li {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: rgba(255, 255, 255, 0.5);
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        /* Menu Section */
+        .menu {
+            background-color: var(--white);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .menu-card {
+            background: var(--cream);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .menu-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .menu-card-content {
+            padding: 1.5rem;
+        }
+
+        .menu-card h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .menu-cta {
+            text-align: center;
+            margin-top: 3.5rem;
+        }
+
+        /* Family Section */
+        .family {
+            background-image: linear-gradient(rgba(196, 113, 74, 0.85), rgba(196, 113, 74, 0.85)), url('https://images.unsplash.com/photo-1596464716127-f2a82984de30?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .family h2 {
+            color: var(--white);
+        }
+
+        .family p.subtitle {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .family-features {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-top: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .family-feature {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 2rem;
+            border-radius: 8px;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .family-feature h3 {
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .testimonial {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 2rem;
+            border-radius: 8px;
+            background: rgba(44, 74, 53, 0.6);
+            backdrop-filter: blur(4px);
+        }
+
+        /* Gallery Section */
+        .gallery {
+            background-color: var(--cream);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+            cursor: pointer;
+            aspect-ratio: 1;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(20, 20, 20, 0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 80vh;
+            border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: var(--white);
+            font-size: 40px;
+            cursor: pointer;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2001;
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--white);
+            font-size: 40px;
+            cursor: pointer;
+            padding: 1rem;
+            user-select: none;
+            z-index: 2001;
+            background: rgba(0,0,0,0.3);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-prev { left: 10px; }
+        .lightbox-next { right: 10px; }
+
+        /* Reviews Section */
+        .reviews {
+            background-color: var(--white);
+            text-align: center;
+        }
+
+        .rating-overview {
+            margin-bottom: 2.5rem;
+            font-size: 1.5rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .stars {
+            color: #F59E0B;
+            letter-spacing: 2px;
+            font-size: 1.8rem;
+        }
+
+        .reviews-container {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 1.5rem;
+            padding-bottom: 2rem;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            padding-left: 1rem; /* For mobile scroll bleeding */
+            padding-right: 1rem;
+        }
+
+        .reviews-container::after {
+            content: '';
+            flex: 0 0 1rem;
+        
+        }
+        
+        .reviews-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .review-card {
+            flex: 0 0 85%;
+            scroll-snap-align: center;
+            background: var(--cream);
+            padding: 2.5rem 2rem;
+            border-radius: 8px;
+            text-align: left;
+            position: relative;
+        }
+
+        .review-card::before {
+            content: '"';
+            position: absolute;
+            top: 1rem;
+            left: 1.5rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: var(--terracotta);
+            opacity: 0.2;
+            line-height: 1;
+        }
+
+        .review-text {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .review-author {
+            font-weight: 600;
+            color: var(--green);
+            font-size: 1rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            background-color: var(--cream);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .contact-info {
+            background: var(--white);
+            padding: 2.5rem 2rem;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .contact-info h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.2rem;
+            margin-top: 2rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-info h3:first-child {
+            margin-top: 0;
+        }
+
+        .contact-info p {
+            color: #555;
+            margin-left: 34px; /* align with text, bypassing emoji */
+        }
+
+        .contact-info a {
+            color: var(--terracotta);
+            font-weight: 500;
+        }
+
+        .map-container {
+            border-radius: 8px;
+            overflow: hidden;
+            height: 350px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--green);
+            color: var(--white);
+            padding: 4rem 1.5rem 2rem;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-tagline {
+            font-style: italic;
+            margin-bottom: 2.5rem;
+            color: rgba(245, 236, 215, 0.8);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            transition: color 0.3s ease;
+            padding: 0.5rem; /* Better tap target */
+        }
+
+        .footer-links a:hover {
+            color: var(--terracotta);
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: background 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background: var(--terracotta);
+        }
+
+        .copyright {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.5);
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Responsive Design */
+        @media (min-width: 768px) {
+            .hero h1 { font-size: 4rem; }
+            .hero p { font-size: 1.25rem; }
+            .hero-btns { flex-direction: row; justify-content: center; }
+            
+            .hamburger { display: none; }
+            .nav-links {
+                display: flex;
+                align-items: center;
+                gap: 2rem;
+            }
+            .nav-links a {
+                color: var(--white);
+                font-weight: 500;
+                transition: color 0.3s ease;
+                font-size: 1rem;
+            }
+            header.scrolled .nav-links a {
+                color: var(--text);
+            }
+            header.scrolled .nav-links a:hover, .nav-links a:hover {
+                color: var(--terracotta);
+            }
+            .nav-links .btn {
+            position: relative;
+            z-index: 50;
+                padding: 0.6rem 1.2rem;
+            }
+            header.scrolled .nav-links .btn {
+            position: relative;
+            z-index: 50;
+                color: var(--white);
+            }
+            
+            .about-grid { grid-template-columns: 1fr 1fr; align-items: center; }
+            .menu-grid { grid-template-columns: repeat(2, 1fr); }
+            .family-features { grid-template-columns: repeat(2, 1fr); }
+            .gallery-grid { grid-template-columns: repeat(3, 1fr); gap: 15px; }
+            
+            .reviews-container {
+                justify-content: center;
+                flex-wrap: wrap;
+                padding-left: 0;
+                padding-right: 0;
+            }
+            .review-card {
+                flex: 0 0 calc(50% - 1.5rem);
+            }
+            
+            .contact-grid { grid-template-columns: 1fr 2fr; align-items: stretch; }
+            .map-container { height: 100%; min-height: 400px; }
+        }
+
+        @media (min-width: 1024px) {
+            .hero h1 { font-size: 5rem; }
+            .menu-grid { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+            .family-features { grid-template-columns: repeat(4, 1fr); }
+            .review-card { flex: 0 0 calc(25% - 1.125rem); }
+            .section-title { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header id="header">
+        <div class="nav-container">
+            <a href="#" class="logo">🦩 Restolake</a>
+            <button class="hamburger" aria-label="Menu toggle" id="hamburger">☰</button>
+            <nav class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#menu">Menu</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#reviews">Reviews</a>
+                <a href="#contact">Contact</a>
+                <a href="tel:+35724400654" class="btn btn-primary">📞 Reserve / Call</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#home" class="menu-item">Home</a>
+        <a href="#about" class="menu-item">About</a>
+        <a href="#menu" class="menu-item">Menu</a>
+        <a href="#gallery" class="menu-item">Gallery</a>
+        <a href="#reviews" class="menu-item">Reviews</a>
+        <a href="#contact" class="menu-item">Contact</a>
+        <a href="tel:+35724400654" class="btn btn-primary menu-item">📞 24 400 654</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <span class="location-tag">📍 Oroklini, Larnaca, Cyprus</span>
+            <h1>Where Every Meal Comes with a View</h1>
+            <p>Fresh food. Lakeside flamingos. A playground for the kids. A moment for you.</p>
+            <div class="hero-btns">
+                <a href="#menu" class="btn btn-primary">📋 View Our Menu</a>
+                <a href="tel:+35724400654" class="btn btn-outline">📞 Call to Reserve</a>
+            </div>
+        </div>
+        <a href="#about" class="scroll-indicator" aria-label="Scroll Down">
+            <svg viewBox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"/></svg>
+        </a>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container about-grid">
+            <div class="about-content">
+                <h2 class="section-title" style="text-align: left;">Welcome to Restolake</h2>
+                <p>Nestled beside the shimmering lake of Oroklini, Restolake offers an escape from the everyday. We've created a space where the whole family can unwind, combining delicious, freshly prepared meals with the natural beauty of Cyprus.</p>
+                <ul class="features">
+                    <li>🦩 <strong>Flamingo Views</strong> - Watch migrating birds right from your table.</li>
+                    <li>👨‍👩‍👧‍👦 <strong>Family Friendly</strong> - Dedicated play areas for endless fun.</li>
+                    <li>🎂 <strong>Birthday Events</strong> - Unforgettable lakeside celebrations.</li>
+                </ul>
+            </div>
+            <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=800&q=80" alt="Lakeside dining view" class="about-img" loading="lazy">
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu">
+        <div class="container">
+            <h2 class="section-title">Our Menu</h2>
+            <div class="menu-grid">
+                
+                <div class="menu-card">
+                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80" alt="Wood-fired Pizza" loading="lazy">
+                    <div class="menu-card-content">
+                        <h3>Artisan Pizza</h3>
+                        <p>Hand-stretched dough, rich tomato sauce, and fresh local toppings baked to perfection.</p>
+                    </div>
+                </div>
+                
+                <div class="menu-card">
+                    <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80" alt="Mixed Grill" loading="lazy">
+                    <div class="menu-card-content">
+                        <h3>Mixed Grill</h3>
+                        <p>A hearty platter of premium meats, grilled just right and served with traditional sides.</p>
+                    </div>
+                </div>
+                
+                <div class="menu-card">
+                    <img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=800&q=80" alt="Pancakes" loading="lazy">
+                    <div class="menu-card-content">
+                        <h3>Fluffy Pancakes</h3>
+                        <p>Sweet and satisfying, loaded with fresh fruits, honey, or chocolate for the perfect treat.</p>
+                    </div>
+                </div>
+                
+                <div class="menu-card">
+                    <img src="https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?auto=format&fit=crop&w=800&q=80" alt="Snacks" loading="lazy">
+                    <div class="menu-card-content">
+                        <h3>Light Snacks</h3>
+                        <p>Perfect bites for sharing while enjoying the view, from crispy fries to fresh salads.</p>
+                    </div>
+                </div>
+                
+                <div class="menu-card">
+                    <img src="https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=800&q=80" alt="Drinks" loading="lazy">
+                    <div class="menu-card-content">
+                        <h3>Refreshing Drinks</h3>
+                        <p>Cold beers, signature cocktails, and fresh juices to keep you cool by the lake.</p>
+                    </div>
+                </div>
+                
+                <div class="menu-card">
+                    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80" alt="Coffee" loading="lazy">
+                    <div class="menu-card-content">
+                        <h3>Specialty Coffee</h3>
+                        <p>Expertly brewed coffee, perfect for a morning catch-up or an afternoon pick-me-up.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-cta">
+                <a href="tel:+35724400654" class="btn btn-primary">📞 Call to Order</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Family Section -->
+    <section class="family">
+        <div class="container">
+            <h2 class="section-title" style="color: white; margin-bottom: 1rem;">Built for Families</h2>
+            <p class="subtitle">While you relax with a drink, the kids can burn off energy in our safe, custom-built play areas.</p>
+            
+            <div class="family-features">
+                <div class="family-feature">
+                    <h3>⚽ Football Cage</h3>
+                    <p>Secure area for friendly matches.</p>
+                </div>
+                <div class="family-feature">
+                    <h3>🛝 Slides & Swings</h3>
+                    <p>Classic fun for the younger ones.</p>
+                </div>
+                <div class="family-feature">
+                    <h3>🔭 Flamingo Hide</h3>
+                    <p>Spot the local wildlife safely.</p>
+                </div>
+                <div class="family-feature">
+                    <h3>🎈 Birthday Parties</h3>
+                    <p>We handle the food and fun.</p>
+                </div>
+            </div>
+
+            <div class="testimonial">
+                "The kids played for hours while we actually got to eat our food while it was hot. The view of the flamingos is just the cherry on top!" 
+                <br><br><span style="font-family: 'Inter', sans-serif; font-size: 1.1rem; font-style: normal; font-weight: 600;">— Maria K.</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <h2 class="section-title">Gallery</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80" alt="Restaurant interior" loading="lazy"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=800&q=80" alt="Fresh food plating" loading="lazy"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=800&q=80" alt="Lakeside view" loading="lazy"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=800&q=80" alt="Outdoor dining" loading="lazy"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="Nature surrounding" loading="lazy"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80" alt="Coffee by the lake" loading="lazy"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" id="lightboxClose" aria-label="Close Lightbox">&times;</span>
+        <span class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous Image">&#10094;</span>
+        <img src="" alt="Enlarged gallery image" id="lightboxImg">
+        <span class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next Image">&#10095;</span>
+    </div>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="reviews">
+        <div class="container">
+            <h2 class="section-title">Guest Reviews</h2>
+            <div class="rating-overview">
+                <span class="stars">★★★★★</span> <span>4.2 / 5</span>
+            </div>
+            
+            <div class="reviews-container">
+                <div class="review-card">
+                    <p class="review-text">Amazing place for families! The kids absolutely loved the playground and football cage, and the pizza was surprisingly good for a place like this. The views of the lake are beautiful.</p>
+                    <p class="review-author">— Elena P.</p>
+                </div>
+                <div class="review-card">
+                    <p class="review-text">Came here for coffee and ended up staying for lunch. The flamingo view is unique in Cyprus. Friendly staff and very relaxed atmosphere. Highly recommend the mixed grill.</p>
+                    <p class="review-author">— Chris M.</p>
+                </div>
+                <div class="review-card">
+                    <p class="review-text">Organized my daughter's 7th birthday here and it was stress-free. The kids were entertained the whole time and the food platters were generous. Thank you to the team!</p>
+                    <p class="review-author">— Sarah J.</p>
+                </div>
+                <div class="review-card">
+                    <p class="review-text">A hidden gem in Oroklini. Away from the busy tourist strip, peaceful, and perfect for a Sunday afternoon. Prices are very reasonable (€10-15 per person).</p>
+                    <p class="review-author">— Andreas T.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Visit Us</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>📍 Address</h3>
+                    <p>XMC3+CJC, Oroklini 7041, Cyprus</p>
+                    
+                    <h3>📞 Reservations</h3>
+                    <p><a href="tel:+35724400654">24 400 654</a></p>
+                    
+                    <h3>🕒 Opening Hours</h3>
+                    <p>Monday - Sunday<br>10:00 AM - 10:00 PM</p>
+                    
+                    <a href="https://maps.google.com?q=34.9982,33.6453" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="margin-top: 2rem; width: 100%;">Get Directions</a>
+                </div>
+                <div class="map-container">
+                    <iframe src="https://maps.google.com?q=34.9982,33.6453&z=15&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Restolake Location Map"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">🦩 Restolake</div>
+            <div class="footer-tagline">"Fresh food. Real views. Family moments."</div>
+            
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#menu">Menu</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#reviews">Reviews</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+            <div class="social-icons">
+                <a href="#" aria-label="Facebook"><svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7.5v4H10V22h4v-8.5z"/></svg></a>
+                <a href="#" aria-label="Instagram"><svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+            </div>
+            
+            <div class="copyright">
+                &copy; <span id="year"></span> Restolake Cyprus. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Set Current Year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Sticky Navbar with Blur
+        const header = document.getElementById('header');
+        
+        function checkScroll() {
+            if (window.scrollY > 20) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        }
+        
+        window.addEventListener('scroll', checkScroll);
+        checkScroll(); // Check on load
+
+        // Mobile Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuItems = document.querySelectorAll('.menu-item');
+        let menuOpen = false;
+
+        function toggleMenu() {
+            menuOpen = !menuOpen;
+            if (menuOpen) {
+                mobileMenu.classList.add('open');
+                hamburger.textContent = '✕';
+                document.body.style.overflow = 'hidden';
+            } else {
+                mobileMenu.classList.remove('open');
+                hamburger.textContent = '☰';
+                document.body.style.overflow = '';
+            }
+        }
+
+        hamburger.addEventListener('click', toggleMenu);
+
+        menuItems.forEach(item => {
+            item.addEventListener('click', () => {
+                if(menuOpen) toggleMenu();
+            });
+        });
+
+        // Lightbox Gallery
+        const galleryItems = document.querySelectorAll('.gallery-item img');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const closeBtn = document.getElementById('lightboxClose');
+        const prevBtn = document.getElementById('lightboxPrev');
+        const nextBtn = document.getElementById('lightboxNext');
+        
+        let currentIndex = 0;
+        const images = Array.from(galleryItems).map(img => img.src);
+
+        function openLightbox(index) {
+            currentIndex = index;
+            lightboxImg.src = images[currentIndex];
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function nextImage() {
+            currentIndex = (currentIndex + 1) % images.length;
+            lightboxImg.src = images[currentIndex];
+        }
+
+        function prevImage() {
+            currentIndex = (currentIndex - 1 + images.length) % images.length;
+            lightboxImg.src = images[currentIndex];
+        }
+
+        galleryItems.forEach((img, index) => {
+            img.addEventListener('click', () => openLightbox(index));
+        });
+
+        closeBtn.addEventListener('click', closeLightbox);
+        
+        nextBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            nextImage();
+        });
+        
+        prevBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            prevImage();
+        });
+
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                closeLightbox();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('active')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight') nextImage();
+            if (e.key === 'ArrowLeft') prevImage();
+        });
+    </script>
+        // Desktop fallback for tel links
+        document.querySelectorAll('a[href^="tel:"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+                if (!isMobile) {
+                    e.preventDefault();
+                    alert("Please dial 24 400 654 from your phone to reach us!");
+                }
+            });
+        });
+</body>
+</html>
+
+
+
